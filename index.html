@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narendra Rarotiya &amp; Bhavna — Royal Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Rozha+One&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Default: Hindi Theme (Royal Maroon & Gold) */
+      --bg-primary: #24060c;
+      --bg-secondary: #380913;
+      --bg-card: rgba(58, 11, 21, 0.82);
+      --accent-gold: #f3d27a;
+      --accent-gold-bright: #ffe8a3;
+      --text-primary: #fff8eb;
+      --text-muted: #f0d7b5;
+      --border-gold: rgba(243, 210, 122, 0.35);
+      --curtain-left: linear-gradient(135deg, #4b0714 0%, #2b030b 55%, #190106 100%);
+      --curtain-right: linear-gradient(225deg, #4b0714 0%, #2b030b 55%, #190106 100%);
+    }
+
+    /* English Theme (Royal Navy & Champagne Gold) */
+    body.theme-en {
+      --bg-primary: #071326;
+      --bg-secondary: #0e2242;
+      --bg-card: rgba(15, 36, 68, 0.82);
+      --accent-gold: #e8c574;
+      --accent-gold-bright: #faebb8;
+      --text-primary: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-gold: rgba(232, 197, 116, 0.35);
+      --curtain-left: linear-gradient(135deg, #132c54 0%, #091830 55%, #050d1c 100%);
+      --curtain-right: linear-gradient(225deg, #132c54 0%, #091830 55%, #050d1c 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background: radial-gradient(circle at top, var(--bg-secondary), var(--bg-primary) 72%);
+      color: var(--text-primary);
+      transition: background 0.6s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .font-royal {
+      font-family: 'Playfair Display', 'Rozha One', serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-devanagari {
+      font-family: 'Noto Sans Devanagari', 'Rozha One', sans-serif;
+    }
+
+    .gold-text {
+      background: linear-gradient(120deg, #d4a843, var(--accent-gold-bright), #c8962e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .royal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 1.5rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(243, 210, 122, 0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .royal-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 25px rgba(243, 210, 122, 0.16);
+    }
+
+    /* Parda (Velvet Curtain) Reveal */
+    #curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      overflow: hidden;
+      pointer-events: all;
+      transition: visibility 0.4s ease 1.3s;
+    }
+
+    #curtain-overlay.opened {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      transition: transform 1.45s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Ornate golden curtain pleats & border trim */
+    .curtain-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 232, 163, 0.04) 0px,
+        rgba(0, 0, 0, 0.28) 22px,
+        rgba(255, 232, 163, 0.07) 44px
+      );
+      pointer-events: none;
+    }
+
+    .curtain-left {
+      background: var(--curtain-left);
+      border-right: 4px solid var(--accent-gold);
+    }
+
+    .curtain-right {
+      background: var(--curtain-right);
+      border-left: 4px solid var(--accent-gold);
+    }
+
+    .curtain-left {
+      background: var(--curtain-left);
+      border-right: 3px solid var(--accent-gold);
+    }
+
+    .curtain-right {
+      background: var(--curtain-right);
+      border-left: 3px solid var(--accent-gold);
+    }
+
+    #curtain-overlay.opened .curtain-left {
+      transform: translateX(-102%);
+    }
+
+    #curtain-overlay.opened .curtain-right {
+      transform: translateX(102%);
+    }
+
+    #curtain-center {
+      position: absolute;
+      inset: 0;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.35), transparent 70%);
+      transition: opacity 0.6s ease, transform 0.65s ease;
+    }
+
+    #curtain-overlay.opened #curtain-center {
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+
+    /* Horizontal Scrollable Events Track */
+    .events-scroll-track {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-gold) transparent;
+    }
+
+    .event-slide {
+      flex: 0 0 84%;
+      scroll-snap-align: center;
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      .event-slide {
+        flex: 0 0 46%;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .event-slide {
+        flex: 0 0 32%;
+      }
+    }
+
+    /* Unique distinct event card themes */
+    .event-theme-haldi {
+      background: linear-gradient(145deg, rgba(120, 72, 6, 0.88), rgba(66, 36, 3, 0.94));
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    .event-theme-gangajal {
+      background: linear-gradient(145deg, rgba(10, 66, 92, 0.88), rgba(5, 34, 52, 0.94));
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .event-theme-pratibhoj {
+      background: linear-gradient(145deg, rgba(12, 79, 54, 0.88), rgba(6, 41, 28, 0.94));
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .event-theme-barat {
+      background: linear-gradient(145deg, rgba(110, 17, 42, 0.9), rgba(48, 6, 18, 0.96));
+      border-color: rgba(251, 113, 133, 0.5);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Music Equalizer Pulse */
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(243, 210, 122, 0.65);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(243, 210, 122, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(243, 210, 122, 0);
+      }
+    }
+
+    .music-playing {
+      animation: pulseRing 1.8s infinite;
+    }
+
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body class="theme-en min-h-screen selection:bg-amber-400 selection:text-slate-950">
+  <!-- Floating Petals & Gold Sparkles Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Velvet Parda (Curtain) Reveal Entrance -->
+  <div id="curtain-overlay" aria-label="Wedding Curtain Reveal">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div id="curtain-center">
+      <div class="mb-3 text-amber-300 text-sm sm:text-base tracking-widest uppercase font-semibold">
+        ॥ श्री गणेशाय नमः ॥
+      </div>
+      <div class="w-16 h-16 rounded-full border-2 border-amber-300/80 flex items-center justify-center mb-4 bg-black/35 shadow-lg">
+        <span class="text-2xl text-amber-300">✦</span>
+      </div>
+      <h2
+        class="font-royal text-3xl sm:text-5xl font-bold gold-text mb-2"
+        data-en="Narendra Rarotiya &amp; Bhavna"
+        data-hi="नरेंद्र ररोतिया एवं भावना"
+      >
+        Narendra Rarotiya &amp; Bhavna
+      </h2>
+      <p
+        class="text-amber-100/90 text-sm sm:text-base max-w-md mb-6"
+        data-en="Two weddings, double celebration! Please join us to bless my Brother &amp; Uncle."
+        data-hi="दो शादियाँ, दोगुना उत्साह! कृपया भाई व अंकल को आशीर्वाद देने अवश्य पधारें।"
+      >
+        Two weddings, double celebration! Please join us to bless my Brother &amp; Uncle.
+      </p>
+      <button
+        id="open-curtain-btn"
+        type="button"
+        class="px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-slate-950 font-bold text-sm sm:text-base shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer"
+        data-en="Open Royal Invitation"
+        data-hi="शाही आमंत्रण खोलें"
+      >
+        Open Royal Invitation
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Language/Theme Switcher -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-black/30 border-b border-amber-300/20">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2 text-amber-300 font-royal font-semibold text-base sm:text-lg">
+        <span>❦</span>
+        <span data-en="Rarotiya Family" data-hi="ररोतिया परिवार">Rarotiya Family</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-amber-100/90">
+        <a href="#countdown" class="hover:text-amber-300 transition" data-en="Countdown" data-hi="काउंटडाउन">Countdown</a>
+        <a href="#events" class="hover:text-amber-300 transition" data-en="Events" data-hi="कार्यक्रम">Events</a>
+        <a href="#family" class="hover:text-amber-300 transition" data-en="Family" data-hi="परिवार">Family</a>
+        <a href="#venue" class="hover:text-amber-300 transition" data-en="Venue &amp; Call" data-hi="पता व संपर्क">Venue &amp; Call</a>
+      </nav>
+
+      <button
+        id="lang-toggle"
+        type="button"
+        class="px-4 py-2 rounded-full border border-amber-300/70 bg-amber-300/15 hover:bg-amber-300/25 text-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer"
+      >
+        <span>🌐</span>
+        <span id="lang-label">हिंदी</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Music Control Button -->
+  <button
+    id="music-toggle"
+    type="button"
+    aria-label="Toggle Romantic Music"
+    class="fixed bottom-5 right-5 z-50 w-13 h-13 p-3.5 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer"
+  >
+    <svg id="icon-sound-on" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+    </svg>
+    <svg id="icon-sound-off" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+    </svg>
+  </button>
+
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 pt-10 pb-20 space-y-16">
+    <!-- Hero Section -->
+    <section class="royal-card p-6 sm:p-12 text-center reveal">
+      <p class="text-amber-300 tracking-widest text-xs sm:text-sm uppercase font-semibold mb-3">
+        ॥ श्री गणेशाय नमः ॥
+      </p>
+
+      <div class="inline-block px-4 py-1.5 rounded-full bg-amber-300/15 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-medium mb-5">
+        <span
+          data-en="DOUBLE CELEBRATION • TWO WEDDINGS, ONE GRAND JOY"
+          data-hi="डबल सेलिब्रेशन • दो शादियाँ, दोगुना उत्साह"
+        >
+          DOUBLE CELEBRATION • TWO WEDDINGS, ONE GRAND JOY
+        </span>
+      </div>
+
+      <p
+        class="text-sm sm:text-base uppercase tracking-wider text-amber-100/80 mb-2"
+        data-en="Cordially Invite You To The Wedding Of"
+        data-hi="सस्नेह आमंत्रण — शुभ विवाह"
+      >
+        Cordially Invite You To The Wedding Of
+      </p>
+
+      <h1 class="font-royal text-4xl sm:text-6xl md:text-7xl font-bold gold-text leading-tight">
+        <span data-en="Narendra Rarotiya" data-hi="नरेंद्र ररोतिया">Narendra Rarotiya</span>
+      </h1>
+
+      <div class="font-script text-4xl sm:text-5xl text-amber-300 my-2">&amp;</div>
+
+      <h2 class="font-royal text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-6">
+        <span data-en="Bhavna" data-hi="भावना">Bhavna</span>
+      </h2>
+
+      <!-- Key Dates Highlight -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mt-6">
+        <div class="p-4 rounded-2xl bg-black/25 border border-amber-300/30">
+          <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">
+            <span data-en="Wedding &amp; Ceremonies Begin" data-hi="मांगलिक कार्यक्रम व विवाह">Wedding &amp; Ceremonies Begin</span>
+          </div>
+          <div class="text-lg sm:text-xl font-bold mt-1">
+            <span data-en="14 February 2027 (Night)" data-hi="14 फ़रवरी 2027 (रात्रि)">14 February 2027 (Night)</span>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/25 border border-amber-300/30">
+          <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">
+            <span data-en="Pratibhoj &amp; Barat" data-hi="प्रतिभोज व बारात प्रस्थान">Pratibhoj &amp; Barat</span>
+          </div>
+          <div class="text-lg sm:text-xl font-bold mt-1">
+            <span data-en="16 Feb 2027 (Morning Feast • Evening Barat to Luni)" data-hi="16 फ़रवरी 2027 (सुबह प्रतिभोज • शाम बारात लूनी)">
+              16 Feb 2027 (Morning Feast • Evening Barat to Luni)
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unique Live Countdown Section -->
+    <section id="countdown" class="royal-card p-6 sm:p-10 text-center reveal">
+      <h3 class="font-royal text-2xl sm:text-4xl font-bold gold-text mb-2">
+        <span data-en="Countdown To The Grand Celebration" data-hi="शुभ घड़ी की प्रतीक्षा">Countdown To The Grand Celebration</span>
+      </h3>
+      <p id="cd-note" class="text-sm sm:text-base text-amber-100/80 mb-8">
+        <span data-en="Every second brings us closer to joyous moments together" data-hi="हर पल हमें इस मंगल उत्सव के और करीब ला रहा है">
+          Every second brings us closer to joyous moments together
+        </span>
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+        <div class="p-5 rounded-3xl bg-gradient-to-b from-amber-300/20 to-black/35 border border-amber-300/50">
+          <div id="cd-days" class="font-royal text-3xl sm:text-5xl font-bold gold-text">00</div>
+          <div class="mt-2 text-xs sm:text-sm uppercase tracking-widest text-amber-100/85" data-en="Days" data-hi="दिन">Days</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-gradient-to-b from-amber-300/20 to-black/35 border border-amber-300/50">
+          <div id="cd-hours" class="font-royal text-3xl sm:text-5xl font-bold gold-text">00</div>
+          <div class="mt-2 text-xs sm:text-sm uppercase tracking-widest text-amber-100/85" data-en="Hours" data-hi="घंटे">Hours</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-gradient-to-b from-amber-300/20 to-black/35 border border-amber-300/50">
+          <div id="cd-minutes" class="font-royal text-3xl sm:text-5xl font-bold gold-text">00</div>
+          <div class="mt-2 text-xs sm:text-sm uppercase tracking-widest text-amber-100/85" data-en="Minutes" data-hi="मिनट">Minutes</div>
+        </div>
+        <div class="p-5 rounded-3xl bg-gradient-to-b from-amber-300/20 to-black/35 border border-amber-300/50">
+          <div id="cd-seconds" class="font-royal text-3xl sm:text-5xl font-bold gold-text">00</div>
+          <div class="mt-2 text-xs sm:text-sm uppercase tracking-widest text-amber-100/85" data-en="Seconds" data-hi="सेकंड">Seconds</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Left-to-Right Scrollable Events With Distinct Themes -->
+    <section id="events" class="royal-card p-6 sm:p-10 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <h3 class="font-royal text-2xl sm:text-4xl font-bold gold-text">
+            <span data-en="Auspicious Events Timeline" data-hi="मांगलिक कार्यक्रम (बाएं से दाएं स्क्रॉल करें)">
+              Auspicious Events Timeline
+            </span>
+          </h3>
+          <p class="text-sm text-amber-100/80 mt-1">
+            <span data-en="Scroll or swipe left-to-right to explore each themed ceremony" data-hi="प्रत्येक कार्यक्रम की अलग थीम देखने के लिए बाएं से दाएं स्क्रॉल या स्वाइप करें">
+              Scroll or swipe left-to-right to explore each themed ceremony
+            </span>
+          </p>
+        </div>
+        <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">
+          <span data-en="Swipe Left → Right" data-hi="बाएं → दाएं स्वाइप करें">Swipe Left → Right</span>
+        </span>
+      </div>
+
+      <div class="events-scroll-track">
+        <!-- Event 1: 14/02/2027 Morning & Evening -->
+        <article class="event-slide event-theme-haldi">
+          <div class="text-xs uppercase tracking-widest text-yellow-200 font-bold mb-2">
+            <span data-en="14 February 2027 • Morning &amp; Evening" data-hi="14 फ़रवरी 2027 • सुबह व शाम">
+              14 February 2027 • Morning &amp; Evening
+            </span>
+          </div>
+          <h4 class="font-royal text-2xl font-bold text-white mb-3">
+            <span data-en="Mataji Pujan, Ganesh Pujan, Mandap &amp; Haldi" data-hi="माताजी पूजन, गणेश पूजन, मंडप एवं हल्दी">
+              Mataji Pujan, Ganesh Pujan, Mandap &amp; Haldi
+            </span>
+          </h4>
+          <p class="text-sm text-yellow-50/90 leading-relaxed">
+            <span
+              data-en="Morning: Mataji Pujan &amp; Ganesh Pujan. Evening: Mandap &amp; Haldi ceremony filled with turmeric, blessings, and joy."
+              data-hi="सुबह माताजी पूजन व गणेश पूजन; शाम को मंडप एवं हल्दी समारोह।"
+            >
+              Morning: Mataji Pujan &amp; Ganesh Pujan. Evening: Mandap &amp; Haldi ceremony filled with turmeric, blessings, and joy.
+            </span>
+          </p>
+        </article>
+
+        <!-- Event 2: 15/02/2027 Morning -->
+        <article class="event-slide event-theme-gangajal">
+          <div class="text-xs uppercase tracking-widest text-sky-200 font-bold mb-2">
+            <span data-en="15 February 2027 • Morning" data-hi="15 फ़रवरी 2027 • सुबह">
+              15 February 2027 • Morning
+            </span>
+          </div>
+          <h4 class="font-royal text-2xl font-bold text-white mb-3">
+            <span data-en="Ganga Jal Ceremony" data-hi="गंगाजल कार्यक्रम">Ganga Jal Ceremony</span>
+          </h4>
+          <p class="text-sm text-sky-50/90 leading-relaxed">
+            <span
+              data-en="Sacred morning Ganga Jal ritual welcoming purity, harmony, and divine grace into the celebrations."
+              data-hi="प्रातःकालीन पावन गंगाजल रस्म एवं मंगलमय आयोजन।"
+            >
+              Sacred morning Ganga Jal ritual welcoming purity, harmony, and divine grace into the celebrations.
+            </span>
+          </p>
+        </article>
+
+        <!-- Event 3: 16/02/2027 Morning Pratibhoj -->
+        <article class="event-slide event-theme-pratibhoj">
+          <div class="text-xs uppercase tracking-widest text-emerald-200 font-bold mb-2">
+            <span data-en="16 February 2027 • Morning" data-hi="16 फ़रवरी 2027 • सुबह">
+              16 February 2027 • Morning
+            </span>
+          </div>
+          <h4 class="font-royal text-2xl font-bold text-white mb-3">
+            <span data-en="Pratibhoj (Grand Feast)" data-hi="प्रतिभोज (स्नेह भोज)">Pratibhoj (Grand Feast)</span>
+          </h4>
+          <p class="text-sm text-emerald-50/90 leading-relaxed">
+            <span
+              data-en="Morning Pratibhoj feast where family and guests gather to share warmth, hospitality, and blessings."
+              data-hi="16 फ़रवरी 2027 को सुबह स्नेहपूर्ण प्रतिभोज का भव्य आयोजन।"
+            >
+              Morning Pratibhoj feast where family and guests gather to share warmth, hospitality, and blessings.
+            </span>
+          </p>
+        </article>
+
+        <!-- Event 4: 16/02/2027 Evening Barat to Luni -->
+        <article class="event-slide event-theme-barat">
+          <div class="text-xs uppercase tracking-widest text-rose-200 font-bold mb-2">
+            <span data-en="16 February 2027 • Evening" data-hi="16 फ़रवरी 2027 • शाम">
+              16 February 2027 • Evening
+            </span>
+          </div>
+          <h4 class="font-royal text-2xl font-bold text-white mb-3">
+            <span data-en="Barat Departure To Luni" data-hi="बारात प्रस्थान — लूनी">Barat Departure To Luni</span>
+          </h4>
+          <p class="text-sm text-rose-50/90 leading-relaxed">
+            <span
+              data-en="Evening Barat procession departing for Luni with music, celebration, and heartfelt wishes."
+              data-hi="शाम को लूनी के लिए बारात प्रस्थान एवं मंगलकामनाएँ।"
+            >
+              Evening Barat procession departing for Luni with music, celebration, and heartfelt wishes.
+            </span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Family Details, Vinit & Swagatatur -->
+    <section id="family" class="royal-card p-6 sm:p-10 space-y-8 reveal">
+      <div class="text-center">
+        <h3 class="font-royal text-2xl sm:text-4xl font-bold gold-text">
+          <span data-en="Family &amp; Swagatatur" data-hi="परिवार एवं स्वागतातुर">Family &amp; Swagatatur</span>
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Grandfather & Parents / Vinit -->
+        <div class="p-6 rounded-2xl bg-black/25 border border-amber-300/25 space-y-4">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">
+              <span data-en="Grandfather (Blessings)" data-hi="दादाजी (आशीर्वाद)">Grandfather (Blessings)</span>
+            </div>
+            <div class="text-lg font-bold mt-1">
+              <span data-en="Late Shankarlal Ji Rarotiya" data-hi="स्वर्गीय शंकरलाल जी ररोतिया">Late Shankarlal Ji Rarotiya</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-amber-300/15">
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold">
+              <span data-en="Parents &amp; Vinit" data-hi="माता-पिता एवं विनीत">Parents &amp; Vinit</span>
+            </div>
+            <div class="text-base sm:text-lg font-semibold mt-1">
+              <span data-en="Pyarchandra Ji Rarotiya &amp; Sohan Bai Rarotiya" data-hi="प्यारचंद जी ररोतिया एवं सोहन बाई ररोतिया">
+                Pyarchandra Ji Rarotiya &amp; Sohan Bai Rarotiya
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-amber-300/15">
+            <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-1">
+              <span data-en="Bhanej" data-hi="भांजे-भांजी">Bhanej</span>
+            </div>
+            <p class="text-sm sm:text-base leading-relaxed text-amber-100/90">
+              <span
+                data-en="Ashok, Kishor, Sawan, Diksha, Sakshi, Dishi, Yashasvi, Dishi, Shanvi, Ishanvi"
+                data-hi="अशोक, किशोर, सावन, दीक्षा, साक्षी, दिशी, यशस्वी, दिशी, शान्वी, इशान्वी"
+              >
+                Ashok, Kishor, Sawan, Diksha, Sakshi, Dishi, Yashasvi, Dishi, Shanvi, Ishanvi
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Swagatatur (Bherulal Ji on top, followed line-by-line) -->
+        <div class="p-6 rounded-2xl bg-black/25 border border-amber-300/25">
+          <div class="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-3">
+            <span data-en="Swagatatur" data-hi="स्वागतातुर">Swagatatur</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-300/15 border border-amber-300/45 mb-4">
+            <div class="text-xs uppercase tracking-wider text-amber-200 font-semibold">
+              <span data-en="Leading Welcoming Elder" data-hi="मुख्य स्वागतातुर">Leading Welcoming Elder</span>
+            </div>
+            <div class="text-lg sm:text-xl font-bold text-amber-300 mt-0.5">
+              <span data-en="Bherulal Ji Rarotiya" data-hi="भेरूलाल जी ररोतिया">Bherulal Ji Rarotiya</span>
+            </div>
+          </div>
+
+          <ul class="space-y-2 text-sm sm:text-base text-amber-50/95">
+            <li>• <span data-en="Rameshchandra Ji – Sohan Bai Rarotiya" data-hi="रमेशचंद्र जी – सोहन बाई ररोतिया">Rameshchandra Ji – Sohan Bai Rarotiya</span></li>
+            <li>• <span data-en="Jagdishchandra Ji – Sundra Bai Rarotiya" data-hi="जगदीशचंद्र जी – सुंदरा बाई ररोतिया">Jagdishchandra Ji – Sundra Bai Rarotiya</span></li>
+            <li>• <span data-en="Sitaram Ji Rarotiya" data-hi="सीताराम जी ररोतिया">Sitaram Ji Rarotiya</span></li>
+            <li>• <span data-en="Tejram Ji – Aanndi Bai Rarotiya" data-hi="तेजराम जी – आनंदी बाई ररोतिया">Tejram Ji – Aanndi Bai Rarotiya</span></li>
+            <li>• <span data-en="Radheshyam Ji – Aanndi Bai Rarotiya" data-hi="राधेश्याम जी – आनंदी बाई ररोतिया">Radheshyam Ji – Aanndi Bai Rarotiya</span></li>
+            <li>• <span data-en="Dipak, Santosh, Harshit, Mohit, Lalit" data-hi="दीपक, संतोष, हर्षित, मोहित, ललित">Dipak, Santosh, Harshit, Mohit, Lalit</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Special Request Box -->
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-300/15 via-amber-200/10 to-amber-300/15 border border-amber-300/40 text-center">
+        <p class="font-royal italic text-lg sm:text-2xl text-amber-200">
+          "Two weddings, double celebration! Please join us to bless my Brother &amp; Uncle."
+        </p>
+        <p class="mt-2 text-sm sm:text-base font-medium text-amber-100">
+          — [ Khushbu, Mahak, Chanchal, Hani, Eyanshi, Hinu ]
+        </p>
+      </div>
+    </section>
+
+    <!-- Venue & Direct Click-to-Call Section -->
+    <section id="venue" class="royal-card p-6 sm:p-10 reveal">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="font-royal text-2xl sm:text-3xl font-bold gold-text mb-3">
+            <span data-en="Venue Location" data-hi="समारोह स्थल (लोकेशन)">Venue Location</span>
+          </h3>
+          <p class="text-base sm:text-lg font-semibold">
+            <span
+              data-en="Chapakheda, Khachrod, District Ujjain, Madhya Pradesh"
+              data-hi="चापाखेड़ा, खाचरौद, जिला उज्जैन, मध्य प्रदेश"
+            >
+              Chapakheda, Khachrod, District Ujjain, Madhya Pradesh
+            </span>
+          </p>
+          <p class="text-sm text-amber-100/80 mt-2">
+            <span
+              data-en="We eagerly await your gracious presence and blessings."
+              data-hi="आपके शुभागमन एवं आशीर्वाद की आकांक्षा में।"
+            >
+              We eagerly await your gracious presence and blessings.
+            </span>
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Chapakheda+Khachrod+Ujjain+Madhya+Pradesh"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block mt-4 px-5 py-2.5 rounded-full bg-amber-300 text-slate-950 font-semibold text-sm hover:bg-amber-200 transition"
+          >
+            <span data-en="Open Google Maps" data-hi="गूगल मैप पर देखें">Open Google Maps</span>
+          </a>
+        </div>
+
+        <div>
+          <h3 class="font-royal text-2xl sm:text-3xl font-bold gold-text mb-3">
+            <span data-en="Contact &amp; Click To Call" data-hi="संपर्क सूत्र (कॉल करने के लिए क्लिक करें)">
+              Contact &amp; Click To Call
+            </span>
+          </h3>
+          <div class="flex flex-col gap-3">
+            <a
+              href="tel:+919826887757"
+              class="px-5 py-3 rounded-2xl bg-black/30 border border-amber-300/40 hover:border-amber-300 flex items-center justify-between transition"
+            >
+              <span class="font-semibold">📞 9826887757</span>
+              <span class="text-xs uppercase tracking-wider text-amber-300" data-en="Call Now" data-hi="कॉल करें">Call Now</span>
+            </a>
+            <a
+              href="tel:+919754176881"
+              class="px-5 py-3 rounded-2xl bg-black/30 border border-amber-300/40 hover:border-amber-300 flex items-center justify-between transition"
+            >
+              <span class="font-semibold">📞 97541 76881</span>
+              <span class="text-xs uppercase tracking-wider text-amber-300" data-en="Call Now" data-hi="कॉल करें">Call Now</span>
+            </a>
+            <a
+              href="tel:+919174503433"
+              class="px-5 py-3 rounded-2xl bg-black/30 border border-amber-300/40 hover:border-amber-300 flex items-center justify-between transition"
+            >
+              <span class="font-semibold">📞 91745 03433</span>
+              <span class="text-xs uppercase tracking-wider text-amber-300" data-en="Call Now" data-hi="कॉल करें">Call Now</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-amber-300/20 bg-black/35 py-6 px-4 text-center text-sm text-amber-100/85">
+    <span data-en="Created by - " data-hi="निर्माता - ">Created by - </span>
+    <a
+      href="https://mohitrarotiya.github.io/Mohit-Portfolio-/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-amber-300 font-semibold underline underline-offset-4 hover:text-amber-200"
+    >
+      Mohit Rarotiya
+    </a>
+  </footer>
+
+  <script>
+    // ================= 1. ROMANTIC INSTRUMENTAL MUSIC (Web Audio API) =================
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    const melody = [
+      { f: 261.63, d: 0.7 },
+      { f: 329.63, d: 0.7 },
+      { f: 392.00, d: 1.0 },
+      { f: 440.00, d: 0.6 },
+      { f: 392.00, d: 1.2 },
+      { f: 329.63, d: 0.7 },
+      { f: 293.66, d: 0.7 },
+      { f: 261.63, d: 1.3 },
+      { f: 349.23, d: 0.7 },
+      { f: 440.00, d: 0.7 },
+      { f: 523.25, d: 1.1 },
+      { f: 493.88, d: 0.6 },
+      { f: 440.00, d: 0.7 },
+      { f: 392.00, d: 1.4 }
+    ];
+
+    let noteIndex = 0;
+
+    function playTone(freq, duration) {
+      try {
+        if (!audioCtx || !isPlaying) return;
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+        const oscHarmony = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        oscHarmony.type = 'triangle';
+        oscHarmony.frequency.setValueAtTime(freq / 2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.075, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.5);
+
+        osc.connect(gain);
+        oscHarmony.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        oscHarmony.start(now);
+        osc.stop(now + duration + 0.6);
+        oscHarmony.stop(now + duration + 0.6);
+      } catch (err) {
+        console.error('Audio playback error:', err);
+      }
+    }
+
+    function scheduleNextNote() {
+      if (!isPlaying) return;
+      const note = melody[noteIndex % melody.length];
+      playTone(note.f, note.d);
+      noteIndex++;
+      melodyTimer = setTimeout(scheduleNextNote, note.d * 1000);
+    }
+
+    function updateMusicUI() {
+      const btn = document.getElementById('music-toggle');
+      const onIcon = document.getElementById('icon-sound-on');
+      const offIcon = document.getElementById('icon-sound-off');
+      if (isPlaying) {
+        onIcon.classList.remove('hidden');
+        offIcon.classList.add('hidden');
+        btn.classList.add('music-playing');
+      } else {
+        onIcon.classList.add('hidden');
+        offIcon.classList.remove('hidden');
+        btn.classList.remove('music-playing');
+      }
+    }
+
+    function startMusic() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (!isPlaying) {
+          isPlaying = true;
+          updateMusicUI();
+          scheduleNextNote();
+        }
+      } catch (err) {
+        console.error('Unable to start Web Audio:', err);
+      }
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearTimeout(melodyTimer);
+      updateMusicUI();
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', () => {
+      if (isPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    // ================= 2. PARDA (CURTAIN) REVEAL =================
+    const curtainOverlay = document.getElementById('curtain-overlay');
+    document.getElementById('open-curtain-btn').addEventListener('click', () => {
+      curtainOverlay.classList.add('opened');
+      startMusic();
+    });
+
+    // ================= 3. ACCURATE LIVE COUNTDOWN =================
+    // Countdown to wedding celebration start on 14 February 2027 at 08:00 AM IST
+    const targetDate = new Date('2027-02-14T08:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-minutes').textContent = '00';
+        document.getElementById('cd-seconds').textContent = '00';
+        const noteEl = document.getElementById('cd-note');
+        if (noteEl) {
+          noteEl.textContent =
+            currentLang === 'en'
+              ? '🎉 The auspicious wedding celebration has begun! 🎉'
+              : '🎉 शुभ विवाह उत्सव प्रारंभ हो चुका है! 🎉';
+        }
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ================= 4. SCROLL REVEAL =================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // ================= 5. FLOATING PETALS & GOLD SPARKLES =================
+    const canvas = document.getElementById('petals-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = Array.from({ length: 32 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 4 + 2,
+        speedY: Math.random() * 0.85 + 0.3,
+        speedX: (Math.random() - 0.5) * 0.5,
+        alpha: Math.random() * 0.5 + 0.25,
+        isGold: Math.random() > 0.4
+      }));
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach((p) => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        if (p.y > height + 10) {
+          p.y = -10;
+          p.x = Math.random() * width;
+        }
+        ctx.beginPath();
+        ctx.fillStyle = p.isGold
+          ? `rgba(245, 225, 164, ${p.alpha})`
+          : `rgba(225, 95, 120, ${p.alpha})`;
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      initParticles();
+      animateParticles();
+    };
+
+    // ================= 6. ENGLISH / HINDI LANGUAGE & THEME SWITCHER =================
+    let currentLang = 'en';
+    const langToggleBtn = document.getElementById('lang-toggle');
+    const langLabel = document.getElementById('lang-label');
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      if (lang === 'en') {
+        document.body.classList.add('theme-en');
+        langLabel.textContent = 'हिंदी';
+      } else {
+        document.body.classList.remove('theme-en');
+        langLabel.textContent = 'English';
+      }
+
+      document.querySelectorAll('[data-en][data-hi]').forEach((el) => {
+        el.textContent = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-hi');
+      });
+    }
+
+    langToggleBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'hi' : 'en');
+    });
+
+    applyLanguage('en');
+  </script>
+</body>
+</html>
